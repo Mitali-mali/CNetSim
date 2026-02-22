@@ -1,0 +1,427 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║   COLLEGE COMPUTER NETWORK MODEL - OS-SPECIFIC COMPILATION GUIDE     ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════
+🐧 LINUX (Ubuntu, Debian, Fedora, etc.)
+═══════════════════════════════════════════════════════════════════════════
+
+1. INSTALL REQUIRED TOOLS
+─────────────────────────────────────────────────────────────────────────
+
+For Ubuntu/Debian:
+$ sudo apt-get update
+$ sudo apt-get install gcc build-essential
+
+For Fedora/Red Hat:
+$ sudo dnf install gcc
+
+2. VERIFY INSTALLATION
+─────────────────────────────────────────────────────────────────────────
+
+$ gcc --version
+$ which gcc
+
+3. COMPILE
+─────────────────────────────────────────────────────────────────────────
+
+$ gcc college_network_model.c -lpthread -o network_model
+
+4. RUN
+─────────────────────────────────────────────────────────────────────────
+
+$ ./network_model
+
+5. MAKE IT EXECUTABLE (if needed)
+─────────────────────────────────────────────────────────────────────────
+
+$ chmod +x network_model
+
+
+═══════════════════════════════════════════════════════════════════════════
+🍎 macOS
+═══════════════════════════════════════════════════════════════════════════
+
+1. INSTALL HOMEBREW (if not already installed)
+─────────────────────────────────────────────────────────────────────────
+
+$ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+2. INSTALL GCC (or use Xcode Command Line Tools)
+─────────────────────────────────────────────────────────────────────────
+
+Option A - Using Xcode Command Line Tools:
+$ xcode-select --install
+
+Option B - Using Homebrew:
+$ brew install gcc
+
+3. VERIFY INSTALLATION
+─────────────────────────────────────────────────────────────────────────
+
+$ gcc --version
+
+4. COMPILE
+─────────────────────────────────────────────────────────────────────────
+
+$ gcc college_network_model.c -lpthread -o network_model
+
+(On macOS, pthread is included in the standard library)
+
+5. RUN
+─────────────────────────────────────────────────────────────────────────
+
+$ ./network_model
+
+TROUBLESHOOTING ON macOS:
+If you get "Command not found: gcc", use clang instead:
+$ clang college_network_model.c -lpthread -o network_model
+
+
+═══════════════════════════════════════════════════════════════════════════
+🪟 WINDOWS 10/11 WITH WSL (Windows Subsystem for Linux)
+═══════════════════════════════════════════════════════════════════════════
+
+1. ENABLE WSL
+─────────────────────────────────────────────────────────────────────────
+
+Open PowerShell as Administrator and run:
+PS> wsl --install
+
+2. INSTALL UBUNTU DISTRIBUTION
+─────────────────────────────────────────────────────────────────────────
+
+After restart, open Microsoft Store and download Ubuntu
+(Ubuntu 20.04 LTS or Ubuntu 22.04 LTS recommended)
+
+3. OPEN WSL TERMINAL
+─────────────────────────────────────────────────────────────────────────
+
+From Start Menu, open "Ubuntu" or in PowerShell:
+PS> wsl
+
+4. UPDATE PACKAGES
+─────────────────────────────────────────────────────────────────────────
+
+$ sudo apt-get update
+$ sudo apt-get upgrade -y
+
+5. INSTALL GCC
+─────────────────────────────────────────────────────────────────────────
+
+$ sudo apt-get install gcc build-essential
+
+6. COMPILE
+─────────────────────────────────────────────────────────────────────────
+
+$ gcc college_network_model.c -lpthread -o network_model
+
+7. RUN
+─────────────────────────────────────────────────────────────────────────
+
+$ ./network_model
+
+
+═══════════════════════════════════════════════════════════════════════════
+🪟 WINDOWS WITH MinGW (Alternative Method)
+═══════════════════════════════════════════════════════════════════════════
+
+1. DOWNLOAD MinGW
+─────────────────────────────────────────────────────────────────────────
+
+Visit: https://www.mingw-w64.org/
+Download the installer (mingw-w64-installer.exe)
+
+2. INSTALL MinGW
+─────────────────────────────────────────────────────────────────────────
+
+Run the installer
+Select:
+  - Version: Latest (e.g., 8.1.0)
+  - Architecture: x86_64
+  - Threads: posix (IMPORTANT!)
+  - Exception: dwarf2
+
+3. ADD TO PATH
+─────────────────────────────────────────────────────────────────────────
+
+Right-click "This PC" → Properties → Advanced system settings
+Environment Variables → Path → Add: C:\Program Files\mingw-w64\bin
+
+4. VERIFY INSTALLATION
+─────────────────────────────────────────────────────────────────────────
+
+Open Command Prompt:
+C:\> gcc --version
+C:\> g++ --version
+
+5. COMPILE
+─────────────────────────────────────────────────────────────────────────
+
+C:\> gcc college_network_model.c -lpthread -o network_model.exe
+
+6. RUN
+─────────────────────────────────────────────────────────────────────────
+
+C:\> network_model.exe
+
+
+═══════════════════════════════════════════════════════════════════════════
+🪟 WINDOWS WITH CYGWIN (Another Alternative)
+═══════════════════════════════════════════════════════════════════════════
+
+1. DOWNLOAD AND INSTALL CYGWIN
+─────────────────────────────────────────────────────────────────────────
+
+Visit: https://www.cygwin.com/
+Download setup-x86_64.exe
+Run installer and select:
+  - gcc-core
+  - gcc-g++
+  - pthread
+
+2. OPEN CYGWIN TERMINAL
+─────────────────────────────────────────────────────────────────────────
+
+Find and open "Cygwin64 Terminal" from Start Menu
+
+3. NAVIGATE TO YOUR FILE
+─────────────────────────────────────────────────────────────────────────
+
+$ cd /cygdrive/d/ayush/mitali\ project/3
+
+4. COMPILE
+─────────────────────────────────────────────────────────────────────────
+
+$ gcc college_network_model.c -lpthread -o network_model
+
+5. RUN
+─────────────────────────────────────────────────────────────────────────
+
+$ ./network_model
+
+
+═══════════════════════════════════════════════════════════════════════════
+📋 VERIFICATION COMMANDS (All Platforms)
+═══════════════════════════════════════════════════════════════════════════
+
+CHECK GCC VERSION:
+$ gcc --version
+
+CHECK PTHREAD SUPPORT:
+$ gcc -lpthread -c -o /tmp/test.o -x c - << EOF
+#include <pthread.h>
+int main() { return 0; }
+EOF
+$ echo $?  (Should output 0 if successful)
+
+LIST COMPILED FILE:
+$ ls -lh network_model
+
+FILE TYPE:
+$ file network_model    (Shows "ELF 64-bit executable" on Linux)
+
+
+═══════════════════════════════════════════════════════════════════════════
+🔧 COMPILATION OPTIONS AND FLAGS
+═══════════════════════════════════════════════════════════════════════════
+
+BASIC COMPILATION:
+$ gcc college_network_model.c -lpthread -o network_model
+
+WITH DEBUGGING SYMBOLS (for gdb debugging):
+$ gcc college_network_model.c -lpthread -g -o network_model
+$ gdb ./network_model
+
+WITH ALL WARNINGS:
+$ gcc college_network_model.c -lpthread -Wall -Wextra -Werror -o network_model
+
+WITH OPTIMIZATION:
+$ gcc college_network_model.c -lpthread -O2 -o network_model
+
+WITH STATIC LINKING (standalone executable):
+$ gcc college_network_model.c -lpthread -static -o network_model_static
+
+FOR 32-BIT SYSTEMS:
+$ gcc college_network_model.c -lpthread -m32 -o network_model
+
+VERBOSE COMPILATION (see what's happening):
+$ gcc college_network_model.c -lpthread -v -o network_model
+
+ALL WARNINGS + DEBUGGING + OPTIMIZATION:
+$ gcc college_network_model.c -lpthread -Wall -g -O2 -o network_model
+
+
+═══════════════════════════════════════════════════════════════════════════
+🆘 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════
+
+ERROR: "gcc: command not found"
+─────────────────────────────────────────────────────────────────────────
+SOLUTION: Install GCC
+  Linux: sudo apt-get install gcc
+  macOS: xcode-select --install
+  Windows/WSL: sudo apt-get install gcc
+  Windows/MinGW: Download from mingw-w64.org
+
+ERROR: "cannot find -lpthread"
+─────────────────────────────────────────────────────────────────────────
+SOLUTION: Install pthread development files
+  Linux: sudo apt-get install libpthread-dev
+  macOS: Thread library is included by default
+  Windows: MinGW with "posix" threads selected during installation
+
+ERROR: "Permission denied"
+─────────────────────────────────────────────────────────────────────────
+SOLUTION: Make the file executable
+  $ chmod +x network_model
+
+ERROR: "Address already in use" when running
+─────────────────────────────────────────────────────────────────────────
+SOLUTION: Kill existing process using port 8080
+  Find: sudo lsof -i :8080
+  Kill: sudo kill -9 <PID>
+  Or wait 60 seconds for socket reuse timeout
+
+ERROR: "Cannot create thread"
+─────────────────────────────────────────────────────────────────────────
+SOLUTION: Increase system resource limits
+  $ ulimit -u unlimited
+  Or reduce MAX_CLIENTS in the source code
+
+ERROR: Compilation produces 0-byte executable
+─────────────────────────────────────────────────────────────────────────
+SOLUTION: Delete output file and recompile
+  $ rm network_model
+  $ gcc college_network_model.c -lpthread -o network_model
+
+ERROR: "file not found" when trying to run
+─────────────────────────────────────────────────────────────────────────
+SOLUTION: Make sure you're in the correct directory
+  $ pwd          (check current directory)
+  $ ls -la       (list files)
+  $ ./network_model  (run with ./prefix)
+
+
+═══════════════════════════════════════════════════════════════════════════
+🐛 DEBUGGING AND TESTING
+═══════════════════════════════════════════════════════════════════════════
+
+RUN WITH GDB DEBUGGER:
+─────────────────────────────────────────────────────────────────────────
+$ gcc college_network_model.c -lpthread -g -o network_model
+$ gdb ./network_model
+(gdb) run
+(gdb) bt          (backtrace)
+(gdb) quit
+
+CHECK FOR MEMORY LEAKS (valgrind):
+─────────────────────────────────────────────────────────────────────────
+$ sudo apt-get install valgrind     (install if needed)
+$ valgrind --leak-check=full ./network_model
+
+GET PROGRAM STATISTICS:
+─────────────────────────────────────────────────────────────────────────
+$ size network_model
+$ ldd network_model                 (show dependencies)
+$ strings network_model | grep -i error   (find error strings)
+
+STRACE (trace system calls):
+─────────────────────────────────────────────────────────────────────────
+$ strace ./network_model
+
+
+═══════════════════════════════════════════════════════════════════════════
+📊 QUICK REFERENCE COMPILATION COMMANDS
+═══════════════════════════════════════════════════════════════════════════
+
+MOST COMMON:
+$ gcc college_network_model.c -lpthread -o network_model && ./network_model
+
+FOR PRODUCTION:
+$ gcc college_network_model.c -lpthread -O2 -o network_model
+
+FOR DEVELOPMENT:
+$ gcc college_network_model.c -lpthread -g -Wall -Wextra -o network_model
+
+FOR TESTING:
+$ gcc college_network_model.c -lpthread -o network_model
+$ ./network_model < input.txt
+
+ONE-LINER COMPILE & RUN:
+$ gcc college_network_model.c -lpthread -o network_model && echo "✓ Compilation successful" && ./network_model
+
+
+═══════════════════════════════════════════════════════════════════════════
+✨ PLATFORM-SPECIFIC NOTES
+═══════════════════════════════════════════════════════════════════════════
+
+LINUX:
+  • Most straightforward compilation
+  • Native GCC support
+  • Pthread library usually pre-installed
+  • Recommended for first-time users
+
+macOS:
+  • Use clang instead of gcc if not installed
+  • Pthread included in standard library
+  • May need Xcode Command Line Tools
+  • Add -lstdc++ if using C++ features
+
+WINDOWS (WSL):
+  • Same as Linux after WSL is set up
+  • Slightly slower than native Linux
+  • File system translation overhead
+  • Best compatibility for this program
+
+WINDOWS (MinGW):
+  • Choose posix threads during installation (CRITICAL!)
+  • Output executable is .exe format
+  • Some console features may differ
+  • Network functionality fully supported
+
+WINDOWS (Cygwin):
+  • Most POSIX-compatible on Windows
+  • Slowest performance
+  • Full Linux API compatibility
+  • Ideal for complex POSIX programs
+
+
+═══════════════════════════════════════════════════════════════════════════
+🎯 RECOMMENDED PLATFORMS FOR LEARNING
+═══════════════════════════════════════════════════════════════════════════
+
+Beginner:     Linux (Ubuntu 20.04 or 22.04 LTS)
+Development:  Linux or macOS
+Production:   Linux or macOS
+Windows User: Windows 10/11 with WSL2
+
+
+═══════════════════════════════════════════════════════════════════════════
+📞 ADDITIONAL RESOURCES
+═══════════════════════════════════════════════════════════════════════════
+
+GCC Manual:
+  https://gcc.gnu.org/onlinedocs/
+
+Pthread Tutorial:
+  https://computing.llnl.gov/tutorials/pthreads/
+
+Socket Programming:
+  https://www.tutorialspoint.com/unix_sockets/
+
+Linux Man Pages:
+  man gcc
+  man pthread_create
+  man socket
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+Need help? Refer to README.md for comprehensive documentation.
+For quick start, use QUICKREF.txt
+
+Version: 1.0 | February 2026
+
+═══════════════════════════════════════════════════════════════════════════
